@@ -21,9 +21,9 @@ import StatusBadge from '../ui/StatusBadge';
 
 const NAV_ITEMS = [
   { to: '/dashboard', label: 'Dashboard', icon: LayoutDashboard, ready: true },
-  { to: '/fraud-detection', label: 'Fraud Detection', icon: ShieldAlert, phase: 'P2' },
+  { to: '/fraud-detection', label: 'Fraud Detection', icon: ShieldAlert, ready: true },
   { to: '/loan-security', label: 'Loan App Security', icon: Smartphone, phase: 'P3' },
-  { to: '/fraud-network', label: 'Fraud Network', icon: Network, phase: 'P3' },
+  { to: '/fraud-network', label: 'Fraud Network', icon: Network, ready: true },
   { to: '/reports', label: 'Risk Reports', icon: FileText, phase: 'P3' },
   { to: '/history', label: 'Analysis History', icon: History, phase: 'P3' },
   { to: '/notifications', label: 'Notifications', icon: Bell, phase: 'P4' },
@@ -144,7 +144,7 @@ export default function AppShell() {
             </button>
             <div className="hidden items-center gap-2 text-xs text-slate-500 sm:flex">
               <Activity className="h-3.5 w-3.5 text-ocean-700" />
-              <span>Phase 1 Foundation — Auth &amp; PostgreSQL Layer Active</span>
+              <span>Phase 2 Active — Multi-Agent Financial Fraud Detection &amp; NetworkX</span>
             </div>
           </div>
           <div className="flex items-center gap-2.5">

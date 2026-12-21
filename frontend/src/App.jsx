@@ -5,6 +5,8 @@ import ProtectedRoute from './components/layout/ProtectedRoute';
 import LandingPage from './pages/LandingPage';
 import AuthPage from './pages/AuthPage';
 import DashboardPage from './pages/DashboardPage';
+import FraudDetectionPage from './pages/FraudDetectionPage';
+import FraudNetworkPage from './pages/FraudNetworkPage';
 import ProfileSettingsPage from './pages/ProfileSettingsPage';
 import ModulePlaceholderPage from './pages/ModulePlaceholderPage';
 
@@ -26,16 +28,7 @@ export default function App() {
             }
           >
             <Route path="/dashboard" element={<DashboardPage />} />
-            <Route
-              path="/fraud-detection"
-              element={
-                <ModulePlaceholderPage
-                  title="Financial Fraud Detection"
-                  phase="Phase 2"
-                  description="UPI ID analysis, bank account risk assessment, transaction pattern detection, and rule + Scikit-learn + NetworkX agents will be implemented here."
-                />
-              }
-            />
+            <Route path="/fraud-detection" element={<FraudDetectionPage />} />
             <Route
               path="/loan-security"
               element={
@@ -46,16 +39,7 @@ export default function App() {
                 />
               }
             />
-            <Route
-              path="/fraud-network"
-              element={
-                <ModulePlaceholderPage
-                  title="Fraud Network Visualisation"
-                  phase="Phase 3"
-                  description="Interactive graph explorer rendered directly from NetworkX analysis over the shared entity_relationships PostgreSQL table."
-                />
-              }
-            />
+            <Route path="/fraud-network" element={<FraudNetworkPage />} />
             <Route
               path="/reports"
               element={

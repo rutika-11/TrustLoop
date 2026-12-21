@@ -32,4 +32,26 @@ export const authApi = {
     }),
   getMe: () => apiRequest('/users/me'),
   updateMe: (payload) => apiRequest('/users/me', { method: 'PATCH', body: payload }),
+  getDashboard: () => apiRequest('/users/me/dashboard'),
+};
+
+export const fraudApi = {
+  analyze: (payload) => apiRequest('/fraud/analyze', { method: 'POST', body: payload }),
+  getHistory: (limit = 20) => apiRequest(`/fraud/history?limit=${limit}`),
+  getAnalysis: (id) => apiRequest(`/fraud/analyses/${id}`),
+};
+
+export const networkApi = {
+  getGraph: (focusEntityId = null, maxNodes = 50) => {
+    const params = new URLSearchParams({ max_nodes: String(maxNodes) });
+    if (focusEntityId) params.set('focus_entity_id', focusEntityId);
+    return apiRequest(`/network/graph?${params.toString()}`);
+  },
+  getEntityDetail: (entityId) => apiRequest(`/network/entity/${entityId}`),
+};
+
+export const intelligenceApi = {
+  submitReport: (payload) =>
+    apiRequest('/intelligence/reports', { method: 'POST', body: payload }),
+  listEntities: (limit = 25) => apiRequest(`/intelligence/entities?limit=${limit}`),
 };

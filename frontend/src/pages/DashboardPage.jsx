@@ -10,7 +10,7 @@ import {
   Smartphone,
   AlertTriangle,
 } from 'lucide-react';
-import { healthApi } from '../api/endpoints';
+import { authApi, healthApi } from '../api/endpoints';
 import { useAuth } from '../context/AuthContext';
 import StatusBadge from '../components/ui/StatusBadge';
 
@@ -18,6 +18,7 @@ export default function DashboardPage() {
   const { user } = useAuth();
   const [serviceHealth, setServiceHealth] = useState(null);
   const [dbHealth, setDbHealth] = useState(null);
+  const [summary, setSummary] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
 
@@ -25,12 +26,14 @@ export default function DashboardPage() {
     setLoading(true);
     setError('');
     try {
-      const [apiStatus, databaseStatus] = await Promise.all([
+      const [apiStatus, databaseStatus, dashSummary] = await Promise.all([
         healthApi.getServiceHealth(),
         healthApi.getDatabaseHealth(),
+        authApi.getDashboard().catch(() => null),
       ]);
       setServiceHealth(apiStatus);
       setDbHealth(databaseStatus);
+      setSummary(dashSummary);
     } catch (err) {
       setError(err.message || 'Could not load live backend health status.');
     } finally {
@@ -148,17 +151,22 @@ export default function DashboardPage() {
                 <p className="text-xs text-slate-500">UPI ID, Bank Account &amp; Transaction Agents</p>
               </div>
             </div>
-            <StatusBadge tone="neutral">Phase 2</StatusBadge>
+            <StatusBadge tone="low">Active (Phase 2)</StatusBadge>
           </div>
           <p className="mt-3 text-sm text-slate-600">
-            Database tables for financial entities, transactions, agent traces, and relationships
-            are migrated and ready. Analysis workflows will be wired in Phase 2.
+            5-agent pipeline (Orchestrator, Transaction ML + Rules, Account Intelligence, NetworkX
+            Graph, and Risk Assessment) is live.
+            {summary && (
+              <span className="mt-1 block font-mono text-xs text-ocean-800">
+                Your analyses: {summary.total_analyses} • High/Critical: {summary.high_risk_count}
+              </span>
+            )}
           </p>
           <Link
             to="/fraud-detection"
             className="mt-4 inline-block text-xs font-medium text-ocean-700 hover:text-ocean-900 hover:underline"
           >
-            View module status →
+            Launch Fraud Detection →
           </Link>
         </div>
 
