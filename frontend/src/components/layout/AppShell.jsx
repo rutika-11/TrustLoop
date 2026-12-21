@@ -16,22 +16,24 @@ import {
   X,
 } from 'lucide-react';
 import { useAuth } from '../../context/AuthContext';
+import { useNotifications } from '../../context/NotificationContext';
 import BrandLogo from '../ui/BrandLogo';
 import StatusBadge from '../ui/StatusBadge';
 
 const NAV_ITEMS = [
-  { to: '/dashboard', label: 'Dashboard', icon: LayoutDashboard, ready: true },
-  { to: '/fraud-detection', label: 'Fraud Detection', icon: ShieldAlert, ready: true },
-  { to: '/loan-security', label: 'Loan App Security', icon: Smartphone, ready: true },
-  { to: '/fraud-network', label: 'Fraud Network', icon: Network, ready: true },
-  { to: '/reports', label: 'Risk Reports', icon: FileText, ready: true },
-  { to: '/history', label: 'Analysis History', icon: History, ready: true },
-  { to: '/notifications', label: 'Notifications', icon: Bell, phase: 'P4' },
-  { to: '/settings', label: 'Profile & Settings', icon: Settings, ready: true },
+  { to: '/dashboard', label: 'Dashboard', icon: LayoutDashboard },
+  { to: '/fraud-detection', label: 'Fraud Detection', icon: ShieldAlert },
+  { to: '/loan-security', label: 'Loan App Security', icon: Smartphone },
+  { to: '/fraud-network', label: 'Fraud Network', icon: Network },
+  { to: '/reports', label: 'Risk Reports', icon: FileText },
+  { to: '/history', label: 'Analysis History', icon: History },
+  { to: '/notifications', label: 'Notifications', icon: Bell, showUnread: true },
+  { to: '/settings', label: 'Profile & Settings', icon: Settings },
 ];
 
 export default function AppShell() {
   const { user, logout } = useAuth();
+  const { unreadCount } = useNotifications();
   const navigate = useNavigate();
   const [sidebarOpen, setSidebarOpen] = useState(false);
 
@@ -55,7 +57,7 @@ export default function AppShell() {
       </div>
 
       <nav className="flex-1 space-y-1 overflow-y-auto px-3 py-5">
-        {NAV_ITEMS.map(({ to, label, icon: Icon, phase }) => (
+        {NAV_ITEMS.map(({ to, label, icon: Icon, showUnread }) => (
           <NavLink
             key={to}
             to={to}
@@ -72,9 +74,9 @@ export default function AppShell() {
               <Icon className="h-4 w-4 shrink-0" />
               {label}
             </span>
-            {phase && (
-              <span className="rounded bg-ocean-800 px-1.5 py-0.5 text-[10px] font-medium text-champagne-300">
-                {phase}
+            {showUnread && unreadCount > 0 && (
+              <span className="rounded-full bg-champagne-400 px-2 py-0.5 font-mono text-[10px] font-semibold text-ocean-950">
+                {unreadCount}
               </span>
             )}
           </NavLink>
@@ -144,7 +146,7 @@ export default function AppShell() {
             </button>
             <div className="hidden items-center gap-2 text-xs text-slate-500 sm:flex">
               <Activity className="h-3.5 w-3.5 text-ocean-700" />
-              <span>Phase 3 Active — Fraud Detection, Loan Security, Reports &amp; History</span>
+              <span>TrustLoop Financial Fraud &amp; Loan Security Platform</span>
             </div>
           </div>
           <div className="flex items-center gap-2.5">

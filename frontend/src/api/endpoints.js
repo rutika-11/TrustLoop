@@ -92,3 +92,72 @@ export const reportsApi = {
       `trustloop-report-${analysisId}.pdf`
     ),
 };
+
+export const notificationsApi = {
+  list: ({ unreadOnly = false, severity = 'all', limit = 30, offset = 0 } = {}) => {
+    const params = new URLSearchParams({
+      unread_only: String(unreadOnly),
+      severity,
+      limit: String(limit),
+      offset: String(offset),
+    });
+    return apiRequest(`/notifications?${params.toString()}`);
+  },
+  markRead: (id) => apiRequest(`/notifications/${id}/read`, { method: 'PATCH' }),
+  markAllRead: () => apiRequest('/notifications/read-all', { method: 'POST' }),
+};
+
+export const adminApi = {
+  getOverview: () => apiRequest('/admin/overview'),
+  listReports: ({ moderationStatus = 'all', limit = 30, offset = 0 } = {}) => {
+    const params = new URLSearchParams({
+      moderation_status: moderationStatus,
+      limit: String(limit),
+      offset: String(offset),
+    });
+    return apiRequest(`/admin/reports?${params.toString()}`);
+  },
+  moderateReport: (id, payload) =>
+    apiRequest(`/admin/reports/${id}/moderate`, { method: 'PATCH', body: payload }),
+  listEntities: ({ verificationStatus = 'all', flaggedOnly = false, limit = 30, offset = 0 } = {}) => {
+    const params = new URLSearchParams({
+      verification_status: verificationStatus,
+      flagged_only: String(flaggedOnly),
+      limit: String(limit),
+      offset: String(offset),
+    });
+    return apiRequest(`/admin/entities?${params.toString()}`);
+  },
+  updateEntityStatus: (entityId, payload) =>
+    apiRequest(`/admin/entities/${entityId}`, { method: 'PATCH', body: payload }),
+  listLenders: ({ includeArchived = false, limit = 50, offset = 0 } = {}) => {
+    const params = new URLSearchParams({
+      include_archived: String(includeArchived),
+      limit: String(limit),
+      offset: String(offset),
+    });
+    return apiRequest(`/admin/lenders?${params.toString()}`);
+  },
+  createLender: (payload) => apiRequest('/admin/lenders', { method: 'POST', body: payload }),
+  updateLender: (id, payload) =>
+    apiRequest(`/admin/lenders/${id}`, { method: 'PATCH', body: payload }),
+  deleteLender: (id) => apiRequest(`/admin/lenders/${id}`, { method: 'DELETE' }),
+  listAnalyses: ({ module = 'all', riskLevel = 'all', limit = 30, offset = 0 } = {}) => {
+    const params = new URLSearchParams({
+      module,
+      risk_level: riskLevel,
+      limit: String(limit),
+      offset: String(offset),
+    });
+    return apiRequest(`/admin/analyses?${params.toString()}`);
+  },
+  listAuditLogs: ({ action = '', resourceType = '', limit = 50, offset = 0 } = {}) => {
+    const params = new URLSearchParams({
+      limit: String(limit),
+      offset: String(offset),
+    });
+    if (action) params.set('action', action);
+    if (resourceType) params.set('resource_type', resourceType);
+    return apiRequest(`/admin/audit-logs?${params.toString()}`);
+  },
+};

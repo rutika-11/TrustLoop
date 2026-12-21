@@ -85,7 +85,16 @@ def test_document_upload_unified_history_ownership_and_pdf_export(client: TestCl
     assert pdf_resp.headers["content-type"] == "application/pdf"
     assert pdf_resp.content.startswith(b"%PDF-")
 
-    # 6. Cross-user ownership enforcement across loans, analyses, reports, and PDF export
+    # 6. Unified dashboard returns real module & risk distribution counts
+    dash = client.get("/api/v1/users/me/dashboard", headers=headers_a)
+    assert dash.status_code == 200
+    d_body = dash.json()
+    assert d_body["total_analyses"] == 2
+    assert d_body["financial_fraud_analyses"] == 1
+    assert d_body["loan_security_analyses"] == 1
+    assert sum(d_body["risk_distribution"].values()) == 2
+
+    # 7. Cross-user ownership enforcement across loans, analyses, reports, and PDF export
     assert client.get(f"/api/v1/loans/analyses/{loan_id}", headers=headers_b).status_code == 404
     assert client.get(f"/api/v1/analyses/{loan_id}", headers=headers_b).status_code == 404
     assert client.get(f"/api/v1/reports/{loan_id}", headers=headers_b).status_code == 404
