@@ -129,4 +129,38 @@ export async function apiRequest(path, options = {}, retryOn401 = true) {
   return response.json();
 }
 
+export async function apiDownloadBlob(path, filename, retryOn401 = true) {
+  const tokens = getStoredTokens();
+  const headers = {};
+  if (tokens?.access_token) {
+    headers.Authorization = `Bearer ${tokens.access_token}`;
+  }
+
+  const response = await fetch(`${API_BASE_URL}${path}`, {
+    method: 'GET',
+    headers,
+  });
+
+  if (response.status === 401 && retryOn401 && tokens?.refresh_token) {
+    const nextTokens = await attemptTokenRefresh();
+    if (nextTokens?.access_token) {
+      return apiDownloadBlob(path, filename, false);
+    }
+  }
+
+  if (!response.ok) {
+    throw await parseError(response);
+  }
+
+  const blob = await response.blob();
+  const objectUrl = URL.createObjectURL(blob);
+  const anchor = document.createElement('a');
+  anchor.href = objectUrl;
+  anchor.download = filename;
+  document.body.appendChild(anchor);
+  anchor.click();
+  anchor.remove();
+  URL.revokeObjectURL(objectUrl);
+}
+
 export { API_BASE_URL };

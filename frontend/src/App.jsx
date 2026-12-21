@@ -7,6 +7,9 @@ import AuthPage from './pages/AuthPage';
 import DashboardPage from './pages/DashboardPage';
 import FraudDetectionPage from './pages/FraudDetectionPage';
 import FraudNetworkPage from './pages/FraudNetworkPage';
+import LoanSecurityPage from './pages/LoanSecurityPage';
+import RiskReportsPage from './pages/RiskReportsPage';
+import AnalysisHistoryPage from './pages/AnalysisHistoryPage';
 import ProfileSettingsPage from './pages/ProfileSettingsPage';
 import ModulePlaceholderPage from './pages/ModulePlaceholderPage';
 
@@ -29,37 +32,11 @@ export default function App() {
           >
             <Route path="/dashboard" element={<DashboardPage />} />
             <Route path="/fraud-detection" element={<FraudDetectionPage />} />
-            <Route
-              path="/loan-security"
-              element={
-                <ModulePlaceholderPage
-                  title="Loan App Security Analysis"
-                  phase="Phase 3"
-                  description="Lending partner registry verification, mobile permission auditing, hidden fee/APR calculation, document upload, and privacy analysis will be implemented here."
-                />
-              }
-            />
+            <Route path="/loan-security" element={<LoanSecurityPage />} />
             <Route path="/fraud-network" element={<FraudNetworkPage />} />
-            <Route
-              path="/reports"
-              element={
-                <ModulePlaceholderPage
-                  title="Risk Analysis Reports"
-                  phase="Phase 3"
-                  description="Detailed risk breakdown, evidence provenance, confidence scores, limitations, and JSON/CSV export."
-                />
-              }
-            />
-            <Route
-              path="/history"
-              element={
-                <ModulePlaceholderPage
-                  title="Analysis History"
-                  phase="Phase 3"
-                  description="Searchable history of your completed analyses paired with persisted per-agent execution traces."
-                />
-              }
-            />
+            <Route path="/reports" element={<RiskReportsPage />} />
+            <Route path="/reports/:id" element={<RiskReportsPage />} />
+            <Route path="/history" element={<AnalysisHistoryPage />} />
             <Route
               path="/notifications"
               element={

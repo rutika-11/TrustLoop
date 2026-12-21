@@ -185,17 +185,17 @@ export default function DashboardPage() {
                 </p>
               </div>
             </div>
-            <StatusBadge tone="neutral">Phase 3</StatusBadge>
+            <StatusBadge tone="low">Active (Phase 3)</StatusBadge>
           </div>
           <p className="mt-3 text-sm text-slate-600">
-            Schema support for lender registry matching, loan app metadata, uploaded document hashes,
-            and privacy analysis is in place.
+            Lender verification, permission auditing, effective APR math, PDF/TXT document parsing,
+            and privacy policy analysis are live.
           </p>
           <Link
             to="/loan-security"
             className="mt-4 inline-block text-xs font-medium text-ocean-700 hover:text-ocean-900 hover:underline"
           >
-            View module status →
+            Launch Loan App Security →
           </Link>
         </div>
       </div>

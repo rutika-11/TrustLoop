@@ -21,6 +21,10 @@ const AGENT_SHORT_LABELS = {
   TransactionAnalysisAgent: 'Transaction',
   AccountIntelligenceAgent: 'Account Intel',
   FraudNetworkAgent: 'Network Graph',
+  LendingPartnerVerificationAgent: 'Lender',
+  PermissionAnalysisAgent: 'Permissions',
+  FinancialTermsAgent: 'Financial Terms',
+  PrivacyAnalysisAgent: 'Privacy',
 };
 
 export default function RiskScoreCard({ analysis }) {

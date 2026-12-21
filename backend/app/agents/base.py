@@ -60,6 +60,31 @@ class AgentContext:
     input_snapshot: dict[str, Any] = field(default_factory=dict)
 
 
+@dataclass
+class LoanAgentContext:
+    """Shared context passed to specialized Loan App Security agents."""
+
+    analysis_id: UUID
+    user_id: UUID
+    db: Session
+    app_name: str
+    package_name: str | None = None
+    website_url: str | None = None
+    claimed_lender: str | None = None
+    registration_id: str | None = None
+    permissions: list[str] = field(default_factory=list)
+    stated_interest_rate: float | None = None
+    processing_fee_pct: float | None = None
+    tenure_days: int | None = None
+    principal_amount: float | None = None
+    privacy_policy_text: str | None = None
+    terms_text: str | None = None
+    document_text: str | None = None
+    fetched_url_text: str | None = None
+    url_fetch_meta: dict[str, Any] = field(default_factory=dict)
+    input_snapshot: dict[str, Any] = field(default_factory=dict)
+
+
 class BaseAgent(ABC):
     """Abstract base class for all TrustLoop backend agents."""
 

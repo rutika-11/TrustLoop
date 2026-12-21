@@ -1,4 +1,4 @@
-import { apiRequest } from './client';
+import { apiDownloadBlob, apiRequest } from './client';
 
 export const healthApi = {
   getServiceHealth: () => apiRequest('/health', { auth: false }),
@@ -54,4 +54,41 @@ export const intelligenceApi = {
   submitReport: (payload) =>
     apiRequest('/intelligence/reports', { method: 'POST', body: payload }),
   listEntities: (limit = 25) => apiRequest(`/intelligence/entities?limit=${limit}`),
+};
+
+export const loansApi = {
+  analyze: (payload) => apiRequest('/loans/analyze', { method: 'POST', body: payload }),
+  analyzeWithDocument: (formData) =>
+    apiRequest('/loans/analyze-document', { method: 'POST', body: formData }),
+  getHistory: (limit = 20) => apiRequest(`/loans/history?limit=${limit}`),
+  getAnalysis: (id) => apiRequest(`/loans/analyses/${id}`),
+};
+
+export const analysesApi = {
+  list: ({ module = 'all', riskLevel = 'all', limit = 50 } = {}) => {
+    const params = new URLSearchParams({
+      module,
+      risk_level: riskLevel,
+      limit: String(limit),
+    });
+    return apiRequest(`/analyses?${params.toString()}`);
+  },
+  getDetail: (id) => apiRequest(`/analyses/${id}`),
+};
+
+export const reportsApi = {
+  list: ({ module = 'all', riskLevel = 'all', limit = 50 } = {}) => {
+    const params = new URLSearchParams({
+      module,
+      risk_level: riskLevel,
+      limit: String(limit),
+    });
+    return apiRequest(`/reports?${params.toString()}`);
+  },
+  getDetail: (analysisId) => apiRequest(`/reports/${analysisId}`),
+  downloadPdf: (analysisId) =>
+    apiDownloadBlob(
+      `/reports/${analysisId}/export?format=pdf`,
+      `trustloop-report-${analysisId}.pdf`
+    ),
 };
