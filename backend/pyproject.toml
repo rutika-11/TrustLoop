@@ -1,0 +1,13 @@
+[project]
+name = "trustloop-backend"
+version = "0.1.0"
+description = "TrustLoop - AI-Powered Financial Fraud Detection and Prevention Platform API"
+requires-python = ">=3.12"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+asyncio_mode = "auto"
+filterwarnings = [
+    "ignore::DeprecationWarning",
+]
