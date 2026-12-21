@@ -20,7 +20,7 @@ from app.core.config import get_settings
 from app.models.analysis import AgentRun, Analysis, RiskReport
 from app.models.fraud import Transaction
 from app.models.loan import LoanApp, LoanDocument
-from app.models.system import AuditLog, Notification
+from app.models.system import AuditLog
 from app.schemas.fraud import FraudAnalyzeRequest
 from app.schemas.loan import LoanAnalyzeRequest
 from app.services.document_parser import ParsedDocument
@@ -28,6 +28,7 @@ from app.services.intelligence_service import (
     record_transaction_relationships,
     upsert_financial_entity,
 )
+from app.services.notification_service import notify_analysis_outcome
 from app.services.url_fetcher import safe_fetch_url_text
 
 logger = logging.getLogger(__name__)
@@ -266,20 +267,16 @@ class CentralOrchestratorAgent:
         )
         db.add(report)
 
-        # 10. Create alert notification on high/critical detections
-        if risk_level in ("high", "critical"):
-            db.add(
-                Notification(
-                    user_id=user_id,
-                    severity="critical" if risk_level == "critical" else "warning",
-                    title=f"{risk_level.capitalize()} Risk Payment Detected ({overall_score:.0f}/100)",
-                    body=(
-                        f"Transfer of {payload.currency} {float(payload.amount):,.2f} to "
-                        f"{receiver_entity.display_masked} scored {overall_score:.1f}/100."
-                    ),
-                    link_path="/fraud-detection",
-                )
-            )
+        # 10. Create preference-aware, deduplicated notification
+        notify_analysis_outcome(
+            db,
+            user_id=user_id,
+            analysis_id=analysis.id,
+            module="financial_fraud",
+            risk_level=risk_level,
+            overall_score=overall_score,
+            target_label=receiver_entity.display_masked,
+        )
 
         db.add(
             AuditLog(
@@ -503,16 +500,15 @@ class CentralOrchestratorAgent:
             )
         )
 
-        if risk_level in ("high", "critical"):
-            db.add(
-                Notification(
-                    user_id=user_id,
-                    severity="critical" if risk_level == "critical" else "warning",
-                    title=f"{risk_level.capitalize()} Risk Loan App Detected ({overall_score:.0f}/100)",
-                    body=f"Loan app '{payload.app_name}' scored {overall_score:.1f}/100.",
-                    link_path=f"/reports/{analysis.id}",
-                )
-            )
+        notify_analysis_outcome(
+            db,
+            user_id=user_id,
+            analysis_id=analysis.id,
+            module="loan_security",
+            risk_level=risk_level,
+            overall_score=overall_score,
+            target_label=payload.app_name,
+        )
 
         db.add(
             AuditLog(

@@ -50,7 +50,13 @@ def register_user(db: Session, payload: RegisterRequest) -> tuple[User, TokenRes
         password_hash=hash_password(payload.password),
         role="user",
         is_active=True,
-        preferences={"email_alerts": True, "show_provenance_badges": True},
+        preferences={
+            "email_alerts": True,
+            "show_provenance_badges": True,
+            "notify_high_risk": True,
+            "notify_analysis_complete": False,
+            "notify_moderation_updates": True,
+        },
         last_login_at=datetime.now(timezone.utc),
     )
     db.add(user)

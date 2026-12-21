@@ -4,7 +4,7 @@ from datetime import datetime
 from typing import TYPE_CHECKING
 from uuid import UUID
 
-from sqlalchemy import Boolean, DateTime, ForeignKey, String, Text, Uuid
+from sqlalchemy import Boolean, DateTime, ForeignKey, String, Text, UniqueConstraint, Uuid
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from app.db.base import Base, JSONType, UUIDPrimaryKeyMixin, utcnow
@@ -17,6 +17,13 @@ class Notification(Base, UUIDPrimaryKeyMixin):
     """In-app alert for a specific user."""
 
     __tablename__ = "notifications"
+    __table_args__ = (
+        UniqueConstraint(
+            "user_id",
+            "idempotency_key",
+            name="uq_notifications_user_idempotency_key",
+        ),
+    )
 
     user_id: Mapped[UUID] = mapped_column(
         Uuid(as_uuid=True),
@@ -24,6 +31,8 @@ class Notification(Base, UUIDPrimaryKeyMixin):
         nullable=False,
         index=True,
     )
+    event_type: Mapped[str | None] = mapped_column(String(48), nullable=True)
+    idempotency_key: Mapped[str | None] = mapped_column(String(160), nullable=True)
     severity: Mapped[str] = mapped_column(String(20), default="info", nullable=False)
     title: Mapped[str] = mapped_column(String(160), nullable=False)
     body: Mapped[str] = mapped_column(Text, nullable=False)

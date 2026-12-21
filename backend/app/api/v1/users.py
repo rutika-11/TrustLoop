@@ -7,10 +7,10 @@ from sqlalchemy.orm import Session
 from app.api.deps import get_current_user
 from app.db.session import get_db
 from app.models.analysis import Analysis
-from app.models.system import Notification
 from app.models.user import User
 from app.schemas.fraud import AnalysisSummaryItem
 from app.schemas.user import UpdateProfileRequest, UserResponse
+from app.services.notification_service import get_unread_count
 
 router = APIRouter(prefix="/users", tags=["Users"])
 
@@ -57,15 +57,7 @@ def get_user_dashboard(
         )
         or 0
     )
-    unread_notifications = int(
-        db.scalar(
-            select(func.count(Notification.id)).where(
-                Notification.user_id == current_user.id,
-                Notification.is_read.is_(False),
-            )
-        )
-        or 0
-    )
+    unread_notifications = get_unread_count(db, user_id=current_user.id)
     recent = db.scalars(
         select(Analysis)
         .where(Analysis.user_id == current_user.id)
